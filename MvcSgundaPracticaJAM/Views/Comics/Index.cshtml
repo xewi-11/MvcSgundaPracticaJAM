@@ -1,0 +1,22 @@
+﻿@model List<Comic>
+
+
+<a asp-controller="Comics" asp-action="Create" class="btn btn-outline-secondary">
+    <i class="bi bi-arrow-left"></i> Crear Comic
+</a>
+
+
+@if (Model != null)
+{
+    foreach(var comic in Model)
+    {
+        <div>
+            <img src="@comic.imagen" alt="@comic.nombre" />
+            <h2>@comic.nombre</h2>
+            <p>@comic.descripcion</p>
+            <br />
+            <a class="btn btn-info" asp-controller="Comics" asp-action="Details" asp-route-idcomic="@comic.idComic">Ver Detalles</a>
+        </div>
+    }
+}
+

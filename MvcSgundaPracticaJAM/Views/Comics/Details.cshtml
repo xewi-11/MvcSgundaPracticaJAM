@@ -1,0 +1,14 @@
+﻿@model Comic
+
+@if(Model != null)
+{
+    <div>
+        <img src="@Model.imagen" alt="@Model.nombre" />
+        <h2>@Model.nombre</h2>
+        <p>@Model.descripcion</p>
+        <p>@Model.idComic</p>
+    </div>
+}
+<a asp-controller="Comics" asp-action="Index" class="btn btn-outline-secondary">
+    <i class="bi bi-arrow-left"></i> Volver al listado
+</a>
